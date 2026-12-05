@@ -2,10 +2,10 @@
 
 **Role:** Freelance Full-Stack Developer
 **Client:** Kissan Mithar Private Limited
-**Engagement:** August 2026 – present (*confirm dates before publishing*)
+**Engagement:** June 2026 – November 2026
 **Scope:** Mobile application, web application, backend microservices, ML service integration, database design, cloud deployment and CI/CD
 
-> The repository history for the platform is authored under my account. The list below describes the work at the level of architecture and features. *Review it and remove anything that another team member owned before publishing.*
+> I was the sole developer on this platform: every component described below was designed and built by me. The list describes the work at the level of architecture and features.
 
 ---
 

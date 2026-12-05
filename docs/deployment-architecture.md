@@ -14,7 +14,7 @@ The whole platform is deployed to **AWS Lambda as container images**, defined in
 | Gateway function | Lambda (image) | Only function reachable through the public API |
 | Domain functions (7) | Lambda (image) | Identity, agricultural AI, field, marketplace, notification, media, analytics |
 | ML function | Lambda (image, Python) | Larger memory allocation for model inference |
-| Web function | Lambda (image, Nginx) | Serves the built SPA |
+| Web function | Lambda (image, Nginx) | Serves the built SPA; this is the production host for the public website and staff console |
 | Broadcast queue | SQS | Visibility timeout six times the function timeout; redrive to DLQ after 3 receives |
 | Dead-letter queue | SQS | 14-day retention for inspection and redrive |
 | Tracing | X-Ray | Active tracing on all functions |
@@ -64,4 +64,3 @@ Docker Compose starts all nine application services and Redis on a shared networ
 - Lambda concurrency monitored at the account level; the SQS consumer is capped to preserve headroom.
 - Rollback by redeploying a previous image or stack version.
 
-> *Requires confirmation:* the production host for the public website (Lambda web function or a static host) and whether the staging environment is actively used.

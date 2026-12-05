@@ -45,4 +45,4 @@ Both clients support English, Telugu (తెలుగు), Hindi (हिंद�
 
 ## Project status
 
-The platform is in pre-launch and pilot operation, with district operations modelled for Jogulamba Gadwal district, Telangana. The ML models are trained on synthetic and reference data and are treated as decision support, not validated field-accuracy models (see [backend-architecture.md](backend-architecture.md#km-360-ml-service)).
+Development is complete. The public website is live on AWS. The mobile app is finished, and its public release is waiting on the company's remaining business registrations; company incorporation (MCA) is done. Payments run in test mode until the company's current account is opened. District operations are modelled for the Jogulamba Gadwal district pilot in Telangana. The ML models are trained on synthetic and reference data and are treated as decision support, not validated field-accuracy models (see [backend-architecture.md](backend-architecture.md#km-360-ml-service)).

@@ -92,7 +92,7 @@ Experts and expert profiles, consultations (voice, video, chat) with prescriptio
 
 Product catalogue, cart and order lifecycle with payment-status tracking, mandi prices, Agri Bazaar listings and purchase requests with matching and history, district procurement.
 
-> *Requires confirmation:* whether a live payment gateway is integrated. The data model holds orders, payment transactions and reconciliation records; no payment-provider SDK is present in the service dependencies.
+> **Payments status:** the payment flow runs in test mode. Live payments will be enabled once the company's current account is opened. The data model already holds orders, payment transactions and finance reconciliation records.
 
 ## Notification service
 

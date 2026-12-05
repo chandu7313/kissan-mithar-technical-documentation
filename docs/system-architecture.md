@@ -54,9 +54,7 @@ All internal calls are synchronous HTTP with a shared signing scheme. Background
 
 ## Realtime updates
 
-The gateway hosts a Socket.IO server. Authenticated staff join rooms by role (`admins`, `experts`, combined `staff`, and per-expert rooms). Services publish events such as new or updated orchard requests through an internal endpoint on the gateway, which emits them to the relevant rooms. The web client connects with WebSocket transport and HTTP long-polling fallback.
-
-> *Requires confirmation:* how persistent Socket.IO connections behave in the Lambda production deployment, where each function invocation is short-lived. Locally and in container deployments the hub runs as a normal long-lived server.
+The gateway hosts a Socket.IO server. Authenticated staff join rooms by role (`admins`, `experts`, combined `staff`, and per-expert rooms). Services publish events such as new or updated orchard requests through an internal endpoint on the gateway, which emits them to the relevant rooms. The web client connects with WebSocket transport and HTTP long-polling fallback, and live updates work in the production deployment.
 
 ## Data ownership
 

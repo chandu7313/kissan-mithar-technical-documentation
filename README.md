@@ -249,9 +249,9 @@ Mobile app and staff console screenshots are added only after review for persona
 
 ## 10. My role
 
-**Freelance Full-Stack Developer, Kissan Mithar Private Limited** (August 2026 – present; *confirm engagement dates*)
+**Freelance Full-Stack Developer, Kissan Mithar Private Limited** (June 2026 – November 2026)
 
-I worked across the full product: mobile application, web application, backend services, ML service integration, database design, infrastructure and CI/CD. Responsibilities included translating business requirements into features, designing service boundaries and data models, implementing and testing features end to end, and preparing the platform for production launch. Full details: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+I was the sole developer on the platform and worked across the full product: mobile application, web application, backend services, ML service integration, database design, infrastructure and CI/CD. Responsibilities included translating business requirements into features, designing service boundaries and data models, implementing and testing features end to end, and preparing the platform for production launch. Full details: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
 ## 11. Technical contributions
 
@@ -308,8 +308,8 @@ See [docs/deployment-architecture.md](docs/deployment-architecture.md).
 
 | Link | Status |
 | --- | --- |
-| Company website: [kissanmithar.com](https://kissanmithar.com) | Public (*confirm before publishing*) |
-| Android app (Google Play) | *Requires confirmation — add listing URL once published* |
+| Company website: [kissanmithar.com](https://kissanmithar.com) | Live (served from AWS Lambda) |
+| Android app (Google Play) | Development complete; store release pending the company's remaining business registrations |
 | Source code | Not public (proprietary) |
 
 ## 16. Confidentiality and ownership

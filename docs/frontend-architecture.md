@@ -65,6 +65,4 @@ Dashboard, requests list and detail, services, consultations, experts, farmers, 
 
 ## Build and delivery
 
-Vite produces a static bundle. The SAM template deploys it in an Nginx container on Lambda; the repository also contains an SPA rewrite configuration for static hosting.
-
-> *Requires confirmation:* which host serves the production website (the Lambda container or a static host).
+Vite produces a static bundle, which is served in production from an Nginx container on AWS Lambda, deployed by the same SAM template as the backend.
