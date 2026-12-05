@@ -1,0 +1,58 @@
+flowchart TB
+    subgraph Clients["Client Applications"]
+        APP["Flutter Mobile App<br/>(Android / iOS)<br/>Farmers"]
+        WEB["React + Vite Web App<br/>Public site · Agri Bazaar<br/>Staff & Admin Console"]
+    end
+
+    subgraph Edge["Edge"]
+        HTTPAPI["Amazon API Gateway<br/>(HTTP API)"]
+    end
+
+    subgraph Platform["Node.js / TypeScript Microservices"]
+        GW["API Gateway Service<br/>JWT auth · RBAC · rate limits<br/>request proxy · Socket.IO hub"]
+        ID["Identity Service<br/>OTP · passwords · JWT<br/>farmers · devices · audit"]
+        AI["Agricultural AI Service<br/>chat orchestrator · tools<br/>orchard · disease · fertilizer · weather"]
+        FIELD["Field Service<br/>experts · consultations<br/>labour · machinery · partnerships"]
+        MKT["Marketplace Service<br/>catalog · cart · orders<br/>mandi prices · Agri Bazaar"]
+        NOTIF["Notification Service<br/>in-app inbox · push broadcasts"]
+        MEDIA["Media Service<br/>upload signing · voice audio"]
+        ANALYTICS["Analytics Service<br/>KPI aggregation"]
+    end
+
+    ML["KM 360 ML Service<br/>Python · FastAPI · scikit-learn / XGBoost"]
+
+    subgraph Data["Data & Messaging"]
+        PG[("PostgreSQL<br/>(Supabase) · Prisma ORM")]
+        REDIS[("Redis (Upstash)<br/>optional cache & rate-limit store")]
+        SQS[["Amazon SQS<br/>broadcast queue + DLQ"]]
+    end
+
+    subgraph External["Third-Party Services"]
+        GEMINI["Google Gemini API"]
+        METEO["Open-Meteo"]
+        FCM["Firebase Cloud Messaging"]
+        CLOUD["Cloudinary"]
+        SMS["SMS gateway (OTP)"]
+    end
+
+    APP --> HTTPAPI
+    WEB --> HTTPAPI
+    HTTPAPI --> GW
+    GW --> ID & AI & FIELD & MKT & NOTIF & MEDIA & ANALYTICS
+    AI -->|HMAC-signed| ML
+    AI --> MKT & FIELD & NOTIF & MEDIA
+    NOTIF --> ID
+    FIELD -->|realtime events| GW
+    AI -->|realtime events| GW
+
+    ID & AI & FIELD & MKT & NOTIF & ANALYTICS & GW --> PG
+    GW & ID & AI & FIELD & ANALYTICS -.-> REDIS
+    NOTIF --> SQS
+    SQS --> NOTIF
+
+    AI --> GEMINI
+    AI --> METEO
+    NOTIF --> FCM
+    MEDIA --> CLOUD
+    APP -->|images| CLOUD
+    ID --> SMS

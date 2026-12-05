@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor F as Farmer (mobile app)
+    participant AI as Agricultural AI Service
+    participant ML as KM 360 ML Service
+    participant GW as API Gateway / Socket.IO
+    actor X as Agronomy expert (web console)
+    participant N as Notification Service
+
+    Note over F,N: Orchard planning request lifecycle
+    F->>F: 3-step wizard: land photos, GPS boundary,<br/>crop and soil selection, voice note
+    F->>AI: Submit orchard request (status SUBMITTED)
+    AI->>GW: Realtime event new_orchard_request → staff room
+    GW-->>X: Live update in request queue
+    X->>AI: Review and assign (UNDER_REVIEW → EXPERT_ASSIGNED)
+    X->>AI: Prepare plan (PLAN_READY)
+    X->>X: Generate feasibility report PDF (jsPDF)
+    AI->>N: Send farmer notification
+    N-->>F: In-app / push notification
+    F->>AI: View plan and report (COMPLETED)
+
+    Note over F,ML: Conversational assistant path
+    F->>AI: Chat message (text or voice transcript)
+    AI->>AI: Detect language and intent, load farmer context
+    AI->>ML: Tool call, e.g. crop / soil / yield model (HMAC-signed)
+    ML-->>AI: Prediction
+    AI-->>F: Grounded reply + action cards

@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant C as Client (Web / Mobile)
+    participant E as Amazon API Gateway (HTTP API)
+    participant G as API Gateway Service
+    participant S as Domain Service
+    participant DB as PostgreSQL
+
+    C->>E: HTTPS request + Bearer JWT
+    E->>G: Proxy (/{proxy+})
+    G->>G: Assign request ID · rate limit · verify JWT
+    G->>G: Resolve role, permissions and district scope
+    G->>G: Route policy check (deny unless granted)
+    G->>S: Forward request + HMAC service signature<br/>+ verified user-context headers
+    S->>S: Verify signature · validate payload (Zod)
+    S->>DB: Prisma query (scoped by data environment)
+    DB-->>S: Rows
+    S-->>G: JSON response
+    G-->>C: JSON response
+    Note over G,C: Staff consoles also hold a Socket.IO connection<br/>for live request and status updates

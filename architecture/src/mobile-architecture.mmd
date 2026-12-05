@@ -1,0 +1,43 @@
+flowchart TB
+    subgraph UI["Presentation layer — feature modules"]
+        F1["Auth · Language selection"]
+        F2["Home · Weather · Notifications"]
+        F3["AI Assistant (text + voice)"]
+        F4["Orchard Planning wizard"]
+        F5["Disease help · Fertilizer guide"]
+        F6["Consultations · Expert portal"]
+        F7["Labour · Machinery · Crop buying/selling"]
+        F8["Farm records · Profile · Videos"]
+    end
+
+    subgraph State["State & navigation"]
+        RP["Riverpod providers"]
+        GR["GoRouter"]
+        L10N["Flutter l10n (ARB)<br/>en · te · hi · kn"]
+    end
+
+    subgraph Core["Core services"]
+        NET["Network client (Dio)<br/>Bearer token interceptor"]
+        SYNC["Offline sync queue<br/>(periodic retry)"]
+        VOICE["Speech-to-text · Text-to-speech<br/>voice recording"]
+        GEO["Geolocation · Google Maps"]
+        MEDIA["Camera / file picker<br/>Cloudinary uploader"]
+        STORE["SharedPreferences<br/>(session token, drafts)"]
+    end
+
+    API["Platform API (HTTPS)"]
+    CDN["Cloudinary"]
+
+    UI --> RP
+    UI --> GR
+    UI --> L10N
+    RP --> NET
+    RP --> SYNC
+    RP --> VOICE
+    RP --> GEO
+    RP --> MEDIA
+    SYNC --> STORE
+    NET --> STORE
+    NET --> API
+    SYNC --> NET
+    MEDIA --> CDN

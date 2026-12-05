@@ -1,0 +1,138 @@
+erDiagram
+    FARMER ||--o{ DEVICE : registers
+    FARMER ||--o{ ORCHARD_REQUEST : submits
+    FARMER ||--o{ CONSULTATION : books
+    FARMER ||--o{ LABOUR_REQUEST : posts
+    FARMER ||--o{ AGRI_PRODUCT_LISTING : sells
+    FARMER ||--o{ AGRI_PRODUCT_REQUEST : buys
+    FARMER ||--o{ CONVERSATION_SESSION : chats
+    FARMER ||--o{ ORDER : places
+    FARMER ||--o{ FARM : owns
+    EXPERT ||--o{ ORCHARD_REQUEST : reviews
+    EXPERT ||--o{ CONSULTATION : conducts
+    ORCHARD_REQUEST ||--o| ORCHARD_REPORT : produces
+    CONVERSATION_SESSION ||--o{ CHAT_MESSAGE : contains
+    ORDER ||--o{ ORDER_ITEM : contains
+    PRODUCT_CATALOG ||--o{ ORDER_ITEM : referenced_by
+    AGRI_PRODUCT_REQUEST ||--o{ AGRI_PRODUCT_REQUEST_MATCH : matched_with
+    AGRI_PRODUCT_LISTING ||--o{ AGRI_PRODUCT_REQUEST_MATCH : supplies
+
+    FARMER {
+        uuid id PK
+        string phoneNumber
+        string name
+        string languageCode
+        float landAcres
+        string primaryCrop
+        string districtId
+    }
+    EXPERT {
+        uuid id PK
+        string name
+        string specialization
+        int experienceYears
+        boolean isAvailable
+        string staffRole
+    }
+    DEVICE {
+        uuid id PK
+        uuid farmerId FK
+        string platform
+        datetime lastActive
+    }
+    FARM {
+        uuid id PK
+        uuid farmerId FK
+        float areaAcres
+        string soilType
+        string irrigationType
+    }
+    ORCHARD_REQUEST {
+        uuid id PK
+        uuid farmerId FK
+        uuid expertId FK
+        enum status
+        json photos
+        json gps
+        json landDetails
+    }
+    ORCHARD_REPORT {
+        uuid id PK
+        uuid orchardRequestId FK
+        json recommendedVarieties
+        json plantationLayout
+        float estimatedBudget
+        string pdfUrl
+    }
+    CONSULTATION {
+        uuid id PK
+        uuid farmerId FK
+        uuid expertId FK
+        enum mode
+        enum status
+        datetime scheduledAt
+        json prescription
+    }
+    LABOUR_REQUEST {
+        uuid id PK
+        uuid farmerId FK
+        enum taskType
+        enum status
+        int labourersRequired
+        float dailyWage
+    }
+    AGRI_PRODUCT_LISTING {
+        uuid id PK
+        uuid sellerId FK
+        string productName
+        float maxQuantity
+        float price
+        enum status
+    }
+    AGRI_PRODUCT_REQUEST {
+        uuid id PK
+        uuid buyerId FK
+        string productName
+        float requiredQuantity
+        float expectedPrice
+        enum status
+    }
+    AGRI_PRODUCT_REQUEST_MATCH {
+        uuid id PK
+        uuid requestId FK
+        uuid listingId FK
+    }
+    CONVERSATION_SESSION {
+        uuid id PK
+        uuid farmerId FK
+        string languageCode
+        boolean isActive
+    }
+    CHAT_MESSAGE {
+        uuid id PK
+        uuid sessionId FK
+        enum sender
+        enum contentType
+        json toolCalls
+        json uiCards
+    }
+    PRODUCT_CATALOG {
+        uuid id PK
+        string sku
+        string name
+        enum category
+        float price
+        int stockQuantity
+    }
+    ORDER {
+        uuid id PK
+        uuid farmerId FK
+        float finalAmount
+        enum orderStatus
+        enum paymentStatus
+    }
+    ORDER_ITEM {
+        uuid id PK
+        uuid orderId FK
+        uuid productId FK
+    }

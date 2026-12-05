@@ -1,0 +1,41 @@
+flowchart TB
+    DEV["Developer"] -->|push / PR| GH["GitHub repository"]
+
+    subgraph CI["GitHub Actions"]
+        DETECT["Change detection<br/>(per-service path filters)"]
+        TEST["Service CI · Gateway E2E + RBAC suites<br/>ML tests · Web build · Flutter analyze/test"]
+        VALID["Infra validation<br/>docker compose config · sam validate"]
+        CD["CD<br/>full SAM deploy or<br/>changed-service image update"]
+    end
+
+    GH --> DETECT --> TEST --> VALID --> CD
+
+    subgraph AWS["AWS"]
+        ECR["Amazon ECR<br/>container images"]
+        CFN["AWS SAM / CloudFormation stack"]
+        HTTPAPI["API Gateway (HTTP API)"]
+        subgraph Lambda["AWS Lambda — container images + Lambda Web Adapter"]
+            L1["api-gateway"]
+            L2["identity · field · marketplace"]
+            L3["agricultural-ai · media · analytics"]
+            L4["notification<br/>(HTTP + SQS consumer)"]
+            L5["KM 360 ML (Python)"]
+            L6["web (Nginx static SPA)"]
+        end
+        SQS[["SQS broadcast queue<br/>+ dead-letter queue"]]
+        XRAY["AWS X-Ray tracing"]
+    end
+
+    CD -->|docker build & push| ECR
+    CD -->|sam deploy| CFN
+    CFN --> HTTPAPI & Lambda & SQS
+    ECR --> Lambda
+    HTTPAPI --> L1
+    L1 --> L2 & L3 & L4 & L5
+    L4 <--> SQS
+    Lambda -.-> XRAY
+
+    PG[("Supabase PostgreSQL")]
+    REDIS[("Upstash Redis (optional)")]
+    L1 & L2 & L3 & L4 --> PG
+    L1 & L2 & L3 -.-> REDIS
