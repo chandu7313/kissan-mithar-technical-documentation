@@ -1,6 +1,6 @@
 # Kissan Mithar — Agricultural Services Platform
 
-**Project showcase · Web platform, mobile application and cloud backend built for Kissan Mithar Private Limited**
+**Project showcase · Web platform, mobile application and cloud backend Intern at Kissan Mithar Private Limited**
 
 ![Flutter](https://img.shields.io/badge/Flutter-Dart%203-02569B?logo=flutter&logoColor=white)
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)
